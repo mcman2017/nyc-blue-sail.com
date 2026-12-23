@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+{{head_extra}}
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a1124" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{t:company}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{t:origin}}{{path}}">
+<meta property="og:image" content="{{t:origin}}{{asset:og.png}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{t:company}}: {{t:tagline}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{asset:favicon.svg}}" type="image/svg+xml">
+<link rel="stylesheet" href="{{asset:style.css}}">
+<script src="{{asset:theme.js}}"></script>
+<script src="{{asset:app.js}}" defer></script>
+</head>
+<body class="page-{{slug}}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="lockup" href="/" aria-label="{{t:company}} home">
+      {{>sail-mark}}
+      <span class="wordmark"><b>Blue Sail</b> <span>Technologies</span></span>
+    </a>
+    <nav aria-label="Site">
+{{nav}}
+    </nav>
+    <button class="theme-btn" id="theme" type="button" hidden>Theme</button>
+  </div>
+</header>
+<main id="main">
+{{body}}
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <p class="foot-name"><b>Blue Sail</b> Technologies</p>
+      <p>{{t:tagline}} New York City. Founded {{dm:2025-01}}.</p>
+    </div>
+    <p class="foot-links">
+      <a href="/technologies/">Technologies</a>
+      <a href="/work/">Work</a>
+      <a href="/about/">About</a>
+      <a href="{{t:portfolio}}/" rel="noopener">The founder’s portfolio</a>
+      <a href="{{t:linkedin}}" rel="noopener">LinkedIn</a>
+      <a href="{{t:github}}" rel="noopener">GitHub</a>
+    </p>
+    <p class="stamp">
+      <span class="dot" aria-hidden="true"></span>
+      Built from commit <code>{{sha_short}}</code> on <time datetime="{{built_at}}">{{built_at_text}}</time>.
+      <span data-deploy hidden>Deployed <time data-deploy-time></time>.</span>
+      Served from AWS by one small server, shared with the founder’s portfolio, for {{f:site_month}} a month.
+    </p>
+    <p class="foot-note">No trackers, no cookies, no third-party requests. Every number on this site is listed, with its source, on the <a href="/about/#numbers">About page</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

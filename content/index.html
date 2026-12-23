@@ -1,0 +1,159 @@
+<!--
+title: Blue Sail Technologies · AI-native engineering for hybrid cloud
+description: Blue Sail Technologies is an AI-native company founded in January 2025. It builds and runs hybrid-cloud platforms, on-prem and in the cloud, with AI coding agents working under written rules.
+path: /
+order: 0
+-->
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <p class="eyebrow">New York City · Founded {{dm:2025-01}}</p>
+      <h1>Built from the ground up with AI.</h1>
+      <p class="lede">{{t:company}} is an AI-native company. It builds and runs hybrid-cloud platforms with AI coding agents working under written rules, and it is where its founder proves a technology before deploying it in the enterprise.</p>
+      <p class="hook">Hybrid cloud from the start: a distributed Kubernetes cluster on-prem through {{dy:2026}}, integrated with AWS, Azure and Google Cloud, with a GPU node serving local models to {{f:gateway_tenants}} tenants and a pilot-light disaster-recovery site on AWS.</p>
+      <p class="cta">
+        <a class="btn primary" href="/technologies/">Technologies</a>
+        <a class="btn" href="/work/">Work</a>
+        <a class="btn" href="/about/">About</a>
+      </p>
+    </div>
+    <div class="hero-art">
+      {{>sail-hero}}
+      <div class="horizon" aria-hidden="true"><span></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tight" aria-label="Blue Sail in figures">
+  <div class="wrap">
+    <ul class="kpis">
+      <li><p class="k-value">{{f:years_total}} <small>years</small></p><p class="k-sub">of enterprise distributed systems behind its founder: Wall Street, IBM and Kyndryl</p></li>
+      <li><p class="k-value">{{f:dr_failover_window_s}} <small>seconds</small></p><p class="k-sub">of maintenance page when a live site failed over to AWS, and {{f:dr_failback_window_s}} on the way back</p></li>
+      <li><p class="k-value">{{f:gateway_tenants}} <small>tenants</small></p><p class="k-sub">shared one GPU node through Blue Sail’s own LLM gateway</p></li>
+      <li><p class="k-value">{{f:infra_prs_merged}} <small>pull requests</small></p><p class="k-sub">merged in the platform’s repository in {{fw:infra_months}} months</p></li>
+      <li><p class="k-value">{{f:qr_days}} <small>days</small></p><p class="k-sub">to write a Kubernetes operator with AI coding agents</p></li>
+      <li><p class="k-value">{{f:tech_total}} <small>technologies</small></p><p class="k-sub">listed, each with what Blue Sail used it for</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="founder">
+  <div class="wrap founder">
+    <div class="monogram" aria-hidden="true">AM</div>
+    <div>
+      <h2>Founded and run by {{t:founder}}</h2>
+      <p class="role">Founder and Principal Engineer</p>
+      <p>Anthony is an Infrastructure and Platform Engineering Lead with {{f:years_total}} years on large enterprise distributed systems. {{Fw:years_wall_street}} were on Wall Street, keeping trading platforms and client FIX connectivity up at Fidessa and Tradeweb. For the {{fw:years_enterprise}} since, at IBM and Kyndryl, the work has been hybrid cloud for financial-services, healthcare and government clients: OpenShift, OpenStack and automation across on-prem data centers, AWS, Azure and Google Cloud.</p>
+      <p>Blue Sail is where Anthony proves a technology before deploying it in the enterprise. Anthony runs it alongside a full-time role at Kyndryl.</p>
+      <p class="more"><a href="{{t:portfolio}}/experience/" rel="noopener">The founder’s experience</a> · <a href="/about/">About Blue Sail</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="where">
+  <div class="wrap">
+    <h2>Hybrid cloud from the start</h2>
+    <p class="band-lede">Neither side is the answer by itself. Blue Sail has integrated on-prem and cloud resources from the start, across AWS, Azure and Google Cloud, with Cloudflare at the edge, and has moved a live site from one side to the other and back.</p>
+    <div class="cols">
+      <div>
+        <h3>On-prem, {{dy:2024}} to {{dy:2026}}</h3>
+        <p>A distributed Kubernetes cluster on bare metal: Ceph storage, Vault, GitOps and local models behind a gateway. It was run like production, and every outage is written up.</p>
+        <p class="more"><a href="{{t:portfolio}}/platform/" rel="noopener">The platform</a></p>
+      </div>
+      <div>
+        <h3>Joined to the cloud</h3>
+        <p>Cloudflare at the edge, encrypted backups in Google Cloud, and a pilot-light disaster-recovery site on AWS. In {{dm:2026-09}} a live site failed over to AWS and back, on its real hostname, with its language model still served on-prem.</p>
+        <p class="more"><a href="{{t:portfolio}}/hybrid-cloud/#dr" rel="noopener">The DR site</a></p>
+      </div>
+      <div>
+        <h3>AWS, now</h3>
+        <p>One small server that holds no state, configures itself from Git and is replaced every {{fw:host_max_days}} days. Deploys sign in with OIDC, and no access key is stored anywhere. It costs {{f:site_month}} a month.</p>
+        <p class="more"><a href="{{t:portfolio}}/how-this-site-runs/" rel="noopener">How it runs</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="what">
+  <div class="wrap">
+    <h2>AI coding, agents and AI-run infrastructure</h2>
+    <p class="band-lede">Blue Sail is clear about which part is which. A person chooses the problem, writes the plan, reviews the work and owns every merge. AI coding agents do most of the typing.</p>
+    <div class="cols">
+      <div>
+        <h3>AI coding</h3>
+        <p>Blue Sail’s software is written by AI coding agents working to a written plan. Its Kubernetes operator is {{f:qr_go_lines}} lines of Go, with as many lines of tests, written in {{fw:qr_days}} days.</p>
+        <p class="more"><a href="{{t:portfolio}}/operators/" rel="noopener">The operator</a></p>
+      </div>
+      <div>
+        <h3>Agents under written rules</h3>
+        <p>Agents work read-only by default. Every change to a running system is a named step that waits for approval. Where a rule matters, something that does not get tired enforces it.</p>
+        <p class="more"><a href="{{t:portfolio}}/operators/#rules" rel="noopener">The rules</a></p>
+      </div>
+      <div>
+        <h3>AI-run infrastructure</h3>
+        <p>The platform was built and operated the same way: {{f:infra_prs_merged}} merged pull requests in {{fw:infra_months}} months, much of it written by agents, with every change to the live cluster approved first.</p>
+        <p class="more"><a href="{{t:portfolio}}/platform/#how" rel="noopener">How it was built</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="proved">
+  <div class="wrap">
+    <h2>Proved here, deployed in the enterprise</h2>
+    <p class="band-lede">Blue Sail is where its founder runs a technology before deploying it for a client: stood up, broken, recovered and written down. The practice is older than the company.</p>
+    <div class="cols">
+      <div>
+        <h3>OpenShift and Ansible</h3>
+        <p>An OpenShift cluster and an Ansible Automation Platform were stood up on the founder’s own platform before either was deployed for clients at IBM and Kyndryl.</p>
+      </div>
+      <div>
+        <h3>Automation, with its logs</h3>
+        <p>Most recently: an Ansible Automation Platform set up like an enterprise estate, with Splunk and {{f:splunk_dashboards}} dashboards over its job logs.</p>
+      </div>
+      <div>
+        <h3>AI platforms, next</h3>
+        <p>Local model serving behind a gateway, agents under written rules, and recovery that has been run in both directions.</p>
+      </div>
+    </div>
+    <p class="more"><a href="{{t:portfolio}}/experience/#proved" rel="noopener">Proved first, then deployed</a></p>
+  </div>
+</section>
+
+<section class="band" id="technologies">
+  <div class="wrap">
+    <h2>Technologies</h2>
+    <p class="band-lede">{{f:tech_total}} technologies in {{fw:tech_groups}} groups. Each is listed with what Blue Sail used it for and a link to where it is written up, including where it failed.</p>
+    {{tech:cards}}
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <h2>What Blue Sail built, and what broke</h2>
+    <p class="band-lede">The work is written up the way it would be for a client: what it was for, how it was built, and where it failed.</p>
+    <ul class="cards">
+      <li><a class="card" href="{{t:portfolio}}/hybrid-cloud/" rel="noopener">
+        <p class="card-kicker">Case study</p>
+        <h3>Hybrid cloud</h3>
+        <p>On-prem joined to AWS, Google Cloud and Cloudflare, and a pilot-light disaster-recovery site on AWS: failover and failback on a live hostname.</p>
+      </a></li>
+      <li><a class="card" href="{{t:portfolio}}/platform/" rel="noopener">
+        <p class="card-kicker">Case study</p>
+        <h3>The platform</h3>
+        <p>A distributed Kubernetes cluster with Ceph storage, Vault and GitOps. Run like production, with every outage written up.</p>
+      </a></li>
+      <li><a class="card" href="{{t:portfolio}}/ai-serving/" rel="noopener">
+        <p class="card-kicker">Case study</p>
+        <h3>AI serving</h3>
+        <p>One GPU node, {{f:gateway_tenants}} tenants calling it, and the outage that led to a gateway. Guardrails on a public assistant, and what they got wrong.</p>
+      </a></li>
+      <li><a class="card" href="{{t:portfolio}}/operators/" rel="noopener">
+        <p class="card-kicker">Case study</p>
+        <h3>Operators</h3>
+        <p>A Kubernetes operator that grades a cluster’s cryptography, written in {{fw:qr_days}} days by AI coding agents working to a plan, under written rules.</p>
+      </a></li>
+    </ul>
+    <p class="more"><a href="/work/">All of the work</a></p>
+  </div>
+</section>

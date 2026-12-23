@@ -1,0 +1,86 @@
+<!--
+title: About · Blue Sail Technologies
+description: Blue Sail Technologies is an AI-native company in New York City, founded in January 2025 and run by Anthony McAniff, an Infrastructure and Platform Engineering Lead with a career in enterprise hybrid cloud.
+path: /about/
+nav: About
+order: 3
+-->
+<header class="doc-head">
+  <div class="wrap">
+    <p class="eyebrow">About</p>
+    <h1>About Blue Sail Technologies</h1>
+    <p class="lede">{{t:company}} is an AI-native company in New York City. It was founded in {{dm:2025-01}} to work at the frontier of AI coding, agents and AI-run infrastructure. Its platform has been hybrid cloud from the first day, and it was built from the ground up with AI.</p>
+  </div>
+</header>
+
+<section class="band" aria-labelledby="founder">
+  <div class="wrap founder">
+    <div class="monogram" aria-hidden="true">AM</div>
+    <div>
+      <h2 id="founder">{{t:founder}}</h2>
+      <p class="role">Founder and Principal Engineer</p>
+      <p>Blue Sail is founded and run by {{t:founder}}, an Infrastructure and Platform Engineering Lead with {{f:years_total}} years on large enterprise distributed systems where downtime costs money.</p>
+      <p>{{Fw:years_wall_street}} of those years were on Wall Street. At Fidessa, Anthony supported live trading for hosted client firms on Unix. At Tradeweb, Anthony built the monitor that told clients when their FIX connection was down, and led the program that moved client connections to SHA-256.</p>
+      <p>For the {{fw:years_enterprise}} years since, at IBM and Kyndryl, the work has been hybrid cloud for financial-services, healthcare and government clients: Red Hat OpenShift and OpenStack, Kubernetes, and the Ansible and Terraform automation around them, across on-prem data centers, AWS, Azure and Google Cloud.</p>
+      <p>Anthony founded Blue Sail in {{dm:2025-01}} and runs it alongside a full-time role at Kyndryl. It is where Anthony proves a technology before deploying it in the enterprise. At Blue Sail, Anthony chooses the problems, writes the plans, reviews the work and owns every merge.</p>
+      <p>Anthony holds a Master of Science in Computer Science from Stevens Institute of Technology. Away from the keyboard, Anthony spends time body surfing in the Atlantic Ocean and with a large extended family.</p>
+      <p class="more"><a href="{{t:portfolio}}/experience/" rel="noopener">Experience</a> · <a href="{{t:portfolio}}/resume/" rel="noopener">Resume</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="how">
+  <div class="wrap">
+    <h2 id="how">How Blue Sail works</h2>
+    <div class="cols">
+      <div>
+        <h3>AI-native</h3>
+        <p>AI coding agents write most of Blue Sail’s code and the first drafts of its documents. A person sets the plan, reviews the result and decides what ships. Blue Sail says which part was which, on the first page and not when asked.</p>
+      </div>
+      <div>
+        <h3>Written rules, enforced</h3>
+        <p>Every repository an agent works in has a short rules file: read-only by default, no change to a running system without approval, no direct push. Each rule that matters is also enforced by the platform: a signature check, an admission policy, a permission that was never granted.</p>
+      </div>
+      <div>
+        <h3>Build it, run it, write down what broke</h3>
+        <p>Blue Sail runs what it builds, like production, which means it has had outages. Each one is written up, with what changed afterwards. The case studies name the failures as plainly as the results.</p>
+      </div>
+      <div>
+        <h3>Proved here first</h3>
+        <p>A technology is run at Blue Sail before its founder deploys it in the enterprise: stood up, broken, recovered and written down, so that the first outage is not a client’s.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="history">
+  <div class="wrap">
+    <h2 id="history">So far</h2>
+    <ol class="tl">
+      <li><span class="tl-when">{{dy:2024}}</span><p>The on-prem cluster behind Blue Sail is first built: Kubernetes on bare metal.</p></li>
+      <li class="mark"><span class="tl-when">{{dm:2025-01}}</span><p>Blue Sail Technologies is founded.</p></li>
+      <li><span class="tl-when">{{dm:2026-01}}</span><p>qt-vault: a secrets operator with hybrid post-quantum encryption.</p></li>
+      <li><span class="tl-when">{{dm:2026-06}}</span><p>The running platform is captured into Git as its rebuild source of truth. By the fall, nearly every change is a pull request.</p></li>
+      <li><span class="tl-when">{{dm:2026-07}}</span><p>security-dashboard: a security plugin for the cluster’s UI. A power outage leaves the workers down for {{f:outage_hours}} hours, and cold start is then fixed in software.</p></li>
+      <li><span class="tl-when">{{dm:2026-09}}</span><p>A pilot-light disaster-recovery site is built on AWS, and a live site fails over to it and back on its real hostname. Days later the GPU node runs out of memory and model calls fail, and the LLM gateway is built that week.</p></li>
+      <li><span class="tl-when">{{dm:2026-10}}</span><p>Flux takes over the secrets platform and {{fw:flux_app_namespaces}} application namespaces. For those, a deploy is now a pull-request merge and nothing else.</p></li>
+      <li class="mark"><span class="tl-when">{{dm:2026-12}}</span><p>A second power outage is recovered from, unaided, in {{f:recovery_minutes}} minutes. quantum-ready is written in {{fw:qr_days}} days and run on the cluster. Blue Sail’s public sites are built on AWS, from Git, with no stored keys.</p></li>
+    </ol>
+    <p class="more"><a href="/work/">The work</a></p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="contact">
+  <div class="wrap">
+    <h2 id="contact">Contact</h2>
+    <p class="band-lede">The fastest way to reach Blue Sail is through its founder on <a href="{{t:linkedin}}" rel="noopener">LinkedIn</a>. The code is on <a href="{{t:github}}" rel="noopener">GitHub</a>, where most of the repositories are private and can be shown on request.</p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="numbers">
+  <div class="wrap">
+    <h2 id="numbers">Every number on this site</h2>
+    <p class="band-lede">No page here contains a typed number. Each figure is a named entry in one file, the build inserts it, and the checker fails the build if a page shows anything else, if a page weighs more than {{f:page_budget_kb}} KB, or if a figure disagrees with the same figure on the founder’s portfolio. Hover over any figure to see its source. This is the whole list.</p>
+{{facts_table}}
+  </div>
+</section>

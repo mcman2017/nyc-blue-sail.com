@@ -1,0 +1,153 @@
+<!--
+title: Work · Blue Sail Technologies
+description: What Blue Sail Technologies has built: a hybrid-cloud platform with a disaster-recovery site on AWS, an LLM gateway and Kubernetes operators, each written up as a case study that says what broke.
+path: /work/
+nav: Work
+order: 2
+-->
+<header class="doc-head">
+  <div class="wrap">
+    <p class="eyebrow">Work</p>
+    <h1>What Blue Sail built, and what broke.</h1>
+    <p class="lede">Blue Sail writes its work up the way it would for a client: what it was for, how it was built, and where it failed. The case studies are on its founder’s portfolio.</p>
+  </div>
+</header>
+
+<div class="doc">
+  <div class="wrap doc-grid">
+    <div class="prose">
+
+      <h2 id="case-studies">Case studies</h2>
+      <p>Each one names its failures as plainly as its results, and every figure in it has a source.</p>
+      <ul class="cards two">
+        <li><a class="card" href="{{t:portfolio}}/hybrid-cloud/" rel="noopener">
+          <p class="card-kicker">Case study</p>
+          <h3>Hybrid cloud</h3>
+          <p>On-prem joined to AWS, Google Cloud and Cloudflare, and a pilot-light disaster-recovery site on AWS: a live site failed over and back on its real hostname, while its model stayed on the on-prem GPU.</p>
+          <p class="card-meta">DR site demonstrated live, {{dm:2026-09}}</p>
+        </a></li>
+        <li><a class="card" href="{{t:portfolio}}/platform/" rel="noopener">
+          <p class="card-kicker">Case study</p>
+          <h3>The platform</h3>
+          <p>A distributed Kubernetes cluster on bare metal, with Ceph storage, Vault and GitOps. Run like production, with every outage written up.</p>
+          <p class="card-meta">On-prem, {{dy:2024}} to {{dy:2026}}</p>
+        </a></li>
+        <li><a class="card" href="{{t:portfolio}}/ai-serving/" rel="noopener">
+          <p class="card-kicker">Case study</p>
+          <h3>AI serving</h3>
+          <p>One GPU node, {{f:gateway_tenants}} tenants calling it, and the outage that led to a gateway. Guardrails on a public assistant, and what they got wrong.</p>
+          <p class="card-meta">Gateway, guard proxy, local models</p>
+        </a></li>
+        <li><a class="card" href="{{t:portfolio}}/operators/" rel="noopener">
+          <p class="card-kicker">Case study</p>
+          <h3>Operators</h3>
+          <p>A Kubernetes operator that grades a cluster’s cryptography, written in {{fw:qr_days}} days by AI coding agents working to a plan, under written rules.</p>
+          <p class="card-meta">quantum-ready, and what came before it</p>
+        </a></li>
+        <li><a class="card" href="{{t:portfolio}}/how-this-site-runs/" rel="noopener">
+          <p class="card-kicker">Case study</p>
+          <h3>How it runs on AWS</h3>
+          <p>One small server that holds no state, rebuilt from Git, with no stored keys, for {{f:site_month}} a month.</p>
+          <p class="card-meta">The server behind this site</p>
+        </a></li>
+      </ul>
+
+      <h2 id="software">Software</h2>
+      <p>What Blue Sail has written. Most of these repositories are private, and any of them can be shown on request.</p>
+      <ul class="work">
+        <li>
+          <svg class="pennant" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line class="pennant-pole" x1="5" y1="3" x2="5" y2="21"/><path d="M5 4 H21 L17 8 L21 12 H5 Z" fill="#2E5BBA"/></svg>
+          <h3>LLM gateway</h3>
+          <p class="work-meta">TypeScript · in production {{dm:2026-09}} to {{dm:2026-12}}</p>
+          <p>A small reverse proxy that became the only path to the GPU. The token decides the lane, callers do not choose model settings, and busy is an answer and not an error.</p>
+        </li>
+        <li>
+          <svg class="pennant" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line class="pennant-pole" x1="5" y1="3" x2="5" y2="21"/><path d="M5 4 H21 L17 8 L21 12 H5 Z" fill="#0039A6"/></svg>
+          <h3>Assistant API and guard proxy</h3>
+          <p class="work-meta">TypeScript · behind the public assistant</p>
+          <p>The public assistant’s API and the proxy in front of the gateway: authentication, a list of allowed models, {{fw:guard_policies}} written policies, and checks on the way in and on the way out.</p>
+        </li>
+        <li>
+          <svg class="pennant" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line class="pennant-pole" x1="5" y1="3" x2="5" y2="21"/><path d="M5 4 H21 L17 8 L21 12 H5 Z" fill="#2563EB"/></svg>
+          <h3>quantum-ready</h3>
+          <p class="work-meta">Go · a Kubernetes operator · alpha</p>
+          <p>Inventories and grades the cryptography in a cluster, ahead of the move to post-quantum algorithms. It was written in {{fw:qr_days}} days and run live on the on-prem cluster.</p>
+        </li>
+        <li>
+          <svg class="pennant" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line class="pennant-pole" x1="5" y1="3" x2="5" y2="21"/><path d="M5 4 H21 L17 8 L21 12 H5 Z" fill="#1E3A8A"/></svg>
+          <h3>qt-vault</h3>
+          <p class="work-meta">An operator and a command-line tool · {{dm:2026-01}}</p>
+          <p>A secrets operator in the sealed-secret style: the tool encrypts a Secret with hybrid post-quantum encryption, and a controller in the cluster decrypts it.</p>
+        </li>
+        <li>
+          <svg class="pennant" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line class="pennant-pole" x1="5" y1="3" x2="5" y2="21"/><path d="M5 4 H21 L17 8 L21 12 H5 Z" fill="#4A90E2"/></svg>
+          <h3>security-dashboard</h3>
+          <p class="work-meta">TypeScript and Python · {{dm:2026-07}}</p>
+          <p>A plugin for Headlamp, the Kubernetes UI, with a small service behind it that ran Trivy scans as cluster jobs, kept their history, and recorded which findings had been accepted as risks, and why.</p>
+        </li>
+        <li>
+          <svg class="pennant" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line class="pennant-pole" x1="5" y1="3" x2="5" y2="21"/><path d="M5 4 H21 L17 8 L21 12 H5 Z" fill="#0891B2"/></svg>
+          <h3>The DR site and its failover console</h3>
+          <p class="work-meta">CloudFormation, Terraform and Python · {{dm:2026-09}}</p>
+          <p>A pilot-light disaster-recovery site on AWS, and the console that fails a live site over to it and back. The order of its steps is asserted by tests: nothing destructive runs before the maintenance page is verified, and a row count that does not match stops the run.</p>
+        </li>
+        <li>
+          <svg class="pennant" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line class="pennant-pole" x1="5" y1="3" x2="5" y2="21"/><path d="M5 4 H21 L17 8 L21 12 H5 Z" fill="#06B6D4"/></svg>
+          <h3>aws-infra</h3>
+          <p class="work-meta">Terraform, Ansible and CloudFormation · {{dm:2026-12}}</p>
+          <p>The server that Blue Sail’s sites run on, as code: an instance that holds no state, configures itself from Git and can be replaced at any time, with deploys that use no stored keys.</p>
+        </li>
+        <li>
+          <svg class="pennant" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line class="pennant-pole" x1="5" y1="3" x2="5" y2="21"/><path class="pennant-outline" d="M5 4 H21 L17 8 L21 12 H5 Z"/></svg>
+          <h3>The site builder</h3>
+          <p class="work-meta">Python, standard library only</p>
+          <p>The builder and the checker behind this site and the portfolio. No page contains a typed number: each figure is a named entry in one file, and the checker fails the build if a page shows anything else.</p>
+        </li>
+      </ul>
+
+      <h2 id="products">Products</h2>
+      <p>The platform existed to run products. These ran on it, on-prem.</p>
+      <ul class="work">
+        <li>
+          <svg class="pennant" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line class="pennant-pole" x1="5" y1="3" x2="5" y2="21"/><path d="M5 4 H21 L17 8 L21 12 H5 Z" fill="#0039A6"/></svg>
+          <h3>ask-amac</h3>
+          <p class="work-meta">An AI guide for visitors to New York</p>
+          <p>A free guide that answered in the visitor’s own language, by text or by voice, on models Blue Sail hosted. Anyone on the internet could type into it, so it had defences of its own in front of the gateway.</p>
+        </li>
+        <li>
+          <svg class="pennant" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line class="pennant-pole" x1="5" y1="3" x2="5" y2="21"/><path d="M5 4 H21 L17 8 L21 12 H5 Z" fill="#0175C2"/></svg>
+          <h3>Job Rabbit</h3>
+          <p class="work-meta">An AI coach for résumés and cover letters</p>
+          <p>A coach for résumés and cover letters. It reached the same local models as the guide, through the same guard proxy.</p>
+        </li>
+        <li>
+          <svg class="pennant" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line class="pennant-pole" x1="5" y1="3" x2="5" y2="21"/><path d="M5 4 H21 L17 8 L21 12 H5 Z" fill="#063547"/></svg>
+          <h3>Clam Book</h3>
+          <p class="work-meta">A coding and writing assistant</p>
+          <p>An assistant for code and for writing, set in a coral reef.</p>
+        </li>
+      </ul>
+      <p>A language course ran on the platform as well.</p>
+
+      <h2 id="now">Where it runs now</h2>
+      <p>The on-prem side of Blue Sail’s platform ran through {{dm:2026-12}}. Its public sites are served from AWS: the founder’s portfolio and this site share one small server, which is described in <a href="{{t:portfolio}}/how-this-site-runs/" rel="noopener">How it runs on AWS</a>.</p>
+
+    </div>
+    <aside class="rail" aria-label="At a glance">
+      <h2>At a glance</h2>
+      <dl class="glance">
+        <div><dt>Founded</dt><dd>{{dm:2025-01}}</dd></div>
+        <div><dt>On-prem</dt><dd>{{dy:2024}} to {{dy:2026}}</dd></div>
+        <div><dt>DR site on AWS</dt><dd>{{dm:2026-09}}</dd></div>
+        <div><dt>Runs on</dt><dd>AWS</dd></div>
+      </dl>
+      <h2>On this page</h2>
+      <ul class="toc">
+        <li><a href="#case-studies">Case studies</a></li>
+        <li><a href="#software">Software</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#now">Where it runs now</a></li>
+      </ul>
+    </aside>
+  </div>
+</div>
