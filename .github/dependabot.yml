@@ -1,0 +1,11 @@
+# The workflows pin every GitHub Action to a commit. A pin only stays honest
+# if something proposes moving it, so Dependabot opens a pull request for
+# each new release, once a week. The check workflow builds and checks it.
+
+version: 2
+
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

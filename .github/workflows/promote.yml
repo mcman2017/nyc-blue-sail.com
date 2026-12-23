@@ -1,0 +1,181 @@
+# Making a release live is a decision, so it is a button, not a side effect
+# of a push. This workflow points the live channel at a commit that has
+# already been built, checked, uploaded and looked at on the preview.
+#
+# It builds nothing and checks out nothing. The role it assumes can set one
+# parameter, check that a release of this site exists and start one fixed
+# command on the server. It cannot upload or change a release, and it cannot
+# touch another site on the same server.
+#
+# The AWS side is one project, named "theclamlife" after the first site it
+# served, which is why that name appears in the paths and names below.
+#
+# Rolling back is the same button with an older commit.
+#
+# The job runs in the "live" environment. The AWS role trusts that
+# environment and nothing else, so the approval rule on the environment is
+# the gate in front of the live site.
+
+name: promote
+
+on:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: Full commit hash to make live. Leave empty to promote what the preview serves now.
+        required: false
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: promote
+  cancel-in-progress: false
+
+# GitHub's default shell does not stop when the first command of a pipe
+# fails. Naming bash turns that on.
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  promote:
+    name: Point the live site at a release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: live
+    permissions:
+      id-token: write # to ask GitHub for the OIDC token that AWS exchanges for the role
+    env:
+      ARTIFACT_BUCKET: ${{ secrets.ARTIFACT_BUCKET }}
+      # This site's key on the server, the parameters of its two channels
+      # and the address of the live one.
+      SITE: bluesail
+      CHANNEL: /theclamlife/sites/bluesail/live
+      PREVIEW_CHANNEL: /theclamlife/sites/bluesail/preview
+      SITE_URL: https://bluesailnyc.com
+    steps:
+      - name: Assume the promote role
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN_PROMOTE }}
+          role-session-name: promote-${{ github.run_id }}
+          aws-region: us-east-1
+          mask-aws-account-id: true
+
+      # The input reaches the script as an environment variable, never as
+      # text pasted into the script, and must look like a commit hash before
+      # it is used for anything.
+      - name: Decide which commit to promote
+        id: choose
+        env:
+          REQUESTED: ${{ inputs.sha }}
+        run: |
+          sha=$REQUESTED
+          if [[ -z "$sha" ]]; then
+            sha=$(aws ssm get-parameter --name "$PREVIEW_CHANNEL" --query Parameter.Value --output text)
+            echo "No commit was given, so this promotes what the preview serves."
+          fi
+          if [[ ! "$sha" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::That is not a full 40-character commit hash. If the preview has never been deployed, deploy first."
+            exit 1
+          fi
+
+          # Only something that went through the deploy workflow has a release.
+          if ! aws s3api head-object --bucket "$ARTIFACT_BUCKET" --key "releases/$SITE/$sha.tar.gz" >/dev/null 2>&1; then
+            echo "::error::There is no release for $sha. Only a commit that was deployed to the preview can be promoted."
+            exit 1
+          fi
+
+          previous=$(aws ssm get-parameter --name "$CHANNEL" --query Parameter.Value --output text)
+          {
+            echo "sha=$sha"
+            echo "previous=$previous"
+          } >>"$GITHUB_OUTPUT"
+          echo "Promoting $sha. The live site served $previous until now."
+
+      - name: Point the live site at that commit
+        env:
+          SHA: ${{ steps.choose.outputs.sha }}
+        run: aws ssm put-parameter --name "$CHANNEL" --value "$SHA" --overwrite
+
+      # The sync covers every site on the server and reports failure if any
+      # one of them has a problem. Another site's problem is not this
+      # promotion's failure, so when the sync fails this step looks for the
+      # line the server prints for this site's live channel and goes by that.
+      - name: Ask the server to switch
+        env:
+          SHA: ${{ steps.choose.outputs.sha }}
+        run: |
+          # The API does not allow a tag filter together with any other kind
+          # of filter, so the tags select and the query keeps the online ones.
+          online=$(aws ssm describe-instance-information \
+            --filters Key=tag:Project,Values=theclamlife Key=tag:Role,Values=web \
+            --query "InstanceInformationList[?PingStatus=='Online'].InstanceId" \
+            --output text)
+          read -r -a instances <<<"$online"
+          if [[ "${#instances[@]}" -eq 0 || "${instances[0]}" == None ]]; then
+            echo "::warning::No server is online in Systems Manager. The next one to boot fetches this release by itself. The check below decides."
+            exit 0
+          fi
+
+          command_id=$(aws ssm send-command \
+            --document-name theclamlife-site-sync \
+            --instance-ids "${instances[@]}" \
+            --comment "promote $SHA" \
+            --query Command.CommandId \
+            --output text)
+
+          failed=0
+          for instance in "${instances[@]}"; do
+            status=Pending
+            for _ in $(seq 1 72); do
+              status=$(aws ssm get-command-invocation --command-id "$command_id" --instance-id "$instance" \
+                --query Status --output text 2>/dev/null || echo Pending)
+              case "$status" in
+                Pending | InProgress | Delayed) sleep 5 ;;
+                *) break ;;
+              esac
+            done
+            echo "----- $instance: $status"
+            output=$(aws ssm get-command-invocation --command-id "$command_id" --instance-id "$instance" --output json |
+              jq -r '.StandardOutputContent, .StandardErrorContent' || true)
+            echo "$output"
+            if [[ "$status" != Success ]]; then
+              if grep -q -E "^$SITE live: (now|already) serving $SHA\$" <<<"$output"; then
+                echo "::warning::The sync reported a problem on $instance, but not with this site: its live channel serves this commit."
+              else
+                failed=1
+              fi
+            fi
+          done
+          exit "$failed"
+
+      # The public site, through Cloudflare, has to say it serves the commit.
+      # On the very first promotion the name still points at whatever served
+      # it before, so this step keeps asking for ten minutes: that is the
+      # window in which to switch the DNS record.
+      - name: Ask the live site which commit it serves
+        env:
+          SHA: ${{ steps.choose.outputs.sha }}
+          PREVIOUS: ${{ steps.choose.outputs.previous }}
+        run: |
+          for _ in $(seq 1 60); do
+            served=$(curl -fsS --max-time 10 "$SITE_URL/deploy.json" | jq -r '.sha // empty' 2>/dev/null || true)
+            if [[ "$served" == "$SHA" ]]; then
+              curl -fsS --max-time 10 -o /dev/null "$SITE_URL/"
+              {
+                echo "### Live site updated"
+                echo
+                echo "$SITE_URL now serves \`$SHA\`."
+                echo "Before this run it served \`$PREVIOUS\`."
+                echo
+                echo "To roll back, run this workflow again with that earlier commit."
+              } >>"$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::After ten minutes $SITE_URL/deploy.json still does not report $SHA."
+          echo "The live pointer is set to $SHA. To undo that, run this workflow again with $PREVIOUS."
+          exit 1

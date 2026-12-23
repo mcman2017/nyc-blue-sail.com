@@ -1,0 +1,45 @@
+# Every pull request gets the same build and the same checker that a deploy
+# runs, and nothing else. This workflow cannot reach AWS and uses no secrets,
+# so it is safe for pull requests from forks and from Dependabot.
+
+name: check
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+# A new push to the pull request replaces the run for the previous push.
+concurrency:
+  group: check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+# GitHub's default shell does not stop when the first command of a pipe
+# fails. Naming bash turns that on.
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    name: Build and check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      # Standard library only, so there is nothing to install.
+      - name: Build
+        run: python3 build.py
+
+      - name: Check
+        run: python3 verify.py

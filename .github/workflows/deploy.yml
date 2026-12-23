@@ -1,0 +1,236 @@
+# What a push to main does, in order:
+#
+#   build    builds the site and runs every check. This job cannot reach AWS.
+#   deploy   uploads one archive named for the commit, points the preview at
+#            it, asks the server to switch, then asks the public preview which
+#            commit it serves. The run fails unless the answer is this commit.
+#            This job runs no code from the repository.
+#
+# Nothing here touches the live site. Promotion is promote.yml, by hand.
+#
+# AWS access is by OIDC: GitHub signs a short-lived token for the job and AWS
+# exchanges it for a role that can write this site's releases in one bucket,
+# set one parameter and start one fixed command on the server. No key is
+# stored in this repository, in its settings or anywhere else.
+#
+# The server carries more than one site. Each has a key there, and this
+# site's is "bluesail": its releases, its two channel parameters and the
+# role above are all limited to that key, so this workflow cannot publish
+# another site's pages and another site's workflow cannot publish these.
+#
+# The AWS side is one project, named "theclamlife" after the first site it
+# served. That is why the parameter path, the server's tags and the command
+# document below carry that name in this repository too.
+
+name: deploy
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+# One deploy at a time. If several pushes queue up, the newest one wins.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+# GitHub's default shell does not stop when the first command of a pipe
+# fails. Naming bash turns that on.
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    name: Build and check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      configured: ${{ steps.configured.outputs.configured }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      # Standard library only, so there is nothing to install. The build
+      # takes the commit from GITHUB_SHA.
+      - name: Build
+        run: python3 build.py
+
+      - name: Check
+        run: python3 verify.py
+
+      # One archive named for the commit, with the site's files at its root.
+      - name: Pack the release
+        run: tar -C dist -czf "$GITHUB_SHA.tar.gz" .
+
+      - name: Hand the release to the deploy job
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: ${{ github.sha }}.tar.gz
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+
+      # Before the AWS side exists there is nowhere to deploy to. The build
+      # and the checks above are still worth running, so say so and stop
+      # without failing.
+      - name: Are the AWS secrets set?
+        id: configured
+        env:
+          HAVE_SECRETS: ${{ secrets.AWS_ROLE_ARN_PREVIEW != '' && secrets.ARTIFACT_BUCKET != '' }}
+        run: |
+          if [[ "$HAVE_SECRETS" == true ]]; then
+            echo "configured=true" >>"$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >>"$GITHUB_OUTPUT"
+            echo "::notice title=Built, not deployed::The AWS secrets are not set here yet. The site was built and checked; nothing was published."
+          fi
+
+  deploy:
+    name: Release to the preview
+    needs: build
+    if: needs.build.outputs.configured == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      id-token: write # to ask GitHub for the OIDC token that AWS exchanges for the role
+    env:
+      ARTIFACT_BUCKET: ${{ secrets.ARTIFACT_BUCKET }}
+      # This site's key on the server, and the parameter and address of its
+      # preview channel.
+      SITE: bluesail
+      CHANNEL: /theclamlife/sites/bluesail/preview
+      SITE_URL: https://next.bluesailnyc.com
+    steps:
+      - name: Fetch the release from the build job
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+
+      - name: Assume the preview role
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN_PREVIEW }}
+          role-session-name: deploy-${{ github.run_id }}
+          aws-region: us-east-1
+          mask-aws-account-id: true
+
+      # The parameter belongs to the infrastructure repository. This role
+      # can move it but the command below cannot create it, so if it is
+      # missing the right answer is to stop.
+      - name: Read where the preview points now
+        id: before
+        run: |
+          if ! previous=$(aws ssm get-parameter --name "$CHANNEL" --query Parameter.Value --output text); then
+            echo "::error::Cannot read $CHANNEL. The server and its parameters come from the aws-infra repository. Apply that first."
+            exit 1
+          fi
+          echo "previous=$previous" >>"$GITHUB_OUTPUT"
+
+      # If-None-Match makes S3 refuse to replace an object, and the role is
+      # not allowed to upload without it. What a commit hash names can
+      # therefore never change after the first upload.
+      - name: Upload the release, once
+        run: |
+          key="releases/$SITE/$GITHUB_SHA.tar.gz"
+          if result=$(aws s3api put-object --bucket "$ARTIFACT_BUCKET" --key "$key" --body "$GITHUB_SHA.tar.gz" --if-none-match '*' 2>&1); then
+            echo "Uploaded $key."
+          elif grep -q PreconditionFailed <<<"$result"; then
+            echo "$key is already there from an earlier run of this commit. A release is never replaced."
+          else
+            echo "$result" >&2
+            exit 1
+          fi
+
+      - name: Point the preview at this commit
+        run: aws ssm put-parameter --name "$CHANNEL" --value "$GITHUB_SHA" --overwrite
+
+      # The server would notice the new value by itself within five minutes.
+      # Asking it now makes the deploy take seconds. The document takes no
+      # parameters: this job can start the sync, it cannot say what runs.
+      #
+      # The sync covers every site on the server and reports failure if any
+      # one of them has a problem. Another site's problem is not this
+      # deploy's failure, so when the sync fails this step looks for the
+      # line the server prints for this site's preview and goes by that.
+      - name: Ask the server to switch
+        run: |
+          # The API does not allow a tag filter together with any other kind
+          # of filter, so the tags select and the query keeps the online ones.
+          online=$(aws ssm describe-instance-information \
+            --filters Key=tag:Project,Values=theclamlife Key=tag:Role,Values=web \
+            --query "InstanceInformationList[?PingStatus=='Online'].InstanceId" \
+            --output text)
+          read -r -a instances <<<"$online"
+          if [[ "${#instances[@]}" -eq 0 || "${instances[0]}" == None ]]; then
+            echo "::warning::No server is online in Systems Manager. The next one to boot fetches this release by itself. The check below decides."
+            exit 0
+          fi
+
+          command_id=$(aws ssm send-command \
+            --document-name theclamlife-site-sync \
+            --instance-ids "${instances[@]}" \
+            --comment "deploy $GITHUB_SHA" \
+            --query Command.CommandId \
+            --output text)
+
+          failed=0
+          for instance in "${instances[@]}"; do
+            status=Pending
+            for _ in $(seq 1 72); do
+              status=$(aws ssm get-command-invocation --command-id "$command_id" --instance-id "$instance" \
+                --query Status --output text 2>/dev/null || echo Pending)
+              case "$status" in
+                Pending | InProgress | Delayed) sleep 5 ;;
+                *) break ;;
+              esac
+            done
+            echo "----- $instance: $status"
+            output=$(aws ssm get-command-invocation --command-id "$command_id" --instance-id "$instance" --output json |
+              jq -r '.StandardOutputContent, .StandardErrorContent' || true)
+            echo "$output"
+            if [[ "$status" != Success ]]; then
+              if grep -q -E "^$SITE preview: (now|already) serving $GITHUB_SHA\$" <<<"$output"; then
+                echo "::warning::The sync reported a problem on $instance, but not with this site: its preview serves this commit."
+              else
+                failed=1
+              fi
+            fi
+          done
+          exit "$failed"
+
+      # The only proof that counts: the public preview, through Cloudflare,
+      # says it serves this commit, and its front page loads.
+      - name: Ask the preview which commit it serves
+        env:
+          PREVIOUS: ${{ steps.before.outputs.previous }}
+        run: |
+          for _ in $(seq 1 60); do
+            served=$(curl -fsS --max-time 10 "$SITE_URL/deploy.json" | jq -r '.sha // empty' 2>/dev/null || true)
+            if [[ "$served" == "$GITHUB_SHA" ]]; then
+              curl -fsS --max-time 10 -o /dev/null "$SITE_URL/"
+              {
+                echo "### Preview updated"
+                echo
+                echo "$SITE_URL now serves \`$GITHUB_SHA\`."
+                echo "Before this run it served \`$PREVIOUS\`."
+                echo
+                echo "To make it live, run the promote workflow."
+              } >>"$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::After ten minutes $SITE_URL/deploy.json still does not report this commit."
+          exit 1
