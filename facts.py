@@ -65,6 +65,10 @@ SHARED = {
     "guard_policies": ("5", "policy files enforced by the ask-amac API; ask-amac k8s/50-configmaps"),
     "api_tests": ("557", "test cases for the ask-amac API"),
 
+    # ---- AI engineering
+    "gw_embedders": ("3", "embedding models the gateway allows; gateway policy/models.yaml"),
+    "sp_languages": ("7", "languages ask-amac.com was offered in; ask-amac README"),
+
     # ---- operators
     "qr_days": ("9", "days from the first commit to the last, 4 to 12 December 2026; quantum-ready history"),
     "qr_tests": ("534", "Go test functions in quantum-ready"),
@@ -113,7 +117,7 @@ TEXT = {
     "founder": "Anthony McAniff",
     "tagline": "AI-native engineering for hybrid cloud.",
     "founded": "January 2025",
-    "origin": "https://nyc-blue-sail.com",
+    "origin": "https://bluesailnyc.com",
     "portfolio": "https://theclamlife.com",
     "linkedin": "https://www.linkedin.com/in/anthony-mcaniff/",
     "github": "https://github.com/mcman2017",

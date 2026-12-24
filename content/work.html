@@ -1,6 +1,6 @@
 <!--
 title: Work · Blue Sail Technologies
-description: What Blue Sail Technologies has built: a hybrid-cloud platform with a disaster-recovery site on AWS, an LLM gateway and Kubernetes operators, each written up as a case study that says what broke.
+description: What Blue Sail Technologies has built: a hybrid-cloud platform with a disaster-recovery site on AWS, an LLM gateway, a model trained and steered under measurement, and Kubernetes operators, each written up with what broke.
 path: /work/
 nav: Work
 order: 2
@@ -38,6 +38,12 @@ order: 2
           <p>One GPU node, {{f:gateway_tenants}} tenants calling it, and the outage that led to a gateway. Guardrails on a public assistant, and what they got wrong.</p>
           <p class="card-meta">Gateway, guard proxy, local models</p>
         </a></li>
+        <li><a class="card" href="{{t:portfolio}}/ai-engineering/" rel="noopener">
+          <p class="card-kicker">Case study</p>
+          <h3>AI engineering</h3>
+          <p>An open-weight model changed under measurement: an adapter trained overnight behind a gate, one behavior removed from its weights, and steering at run time. Beside it, the vector database and the speech input of a public assistant.</p>
+          <p class="card-meta">LoRA, ablation, steering, Qdrant, Whisper</p>
+        </a></li>
         <li><a class="card" href="{{t:portfolio}}/operators/" rel="noopener">
           <p class="card-kicker">Case study</p>
           <h3>Operators</h3>
@@ -71,7 +77,13 @@ order: 2
           <svg class="pennant" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line class="pennant-pole" x1="5" y1="3" x2="5" y2="21"/><path d="M5 4 H21 L17 8 L21 12 H5 Z" fill="#2563EB"/></svg>
           <h3>quantum-ready</h3>
           <p class="work-meta">Go · a Kubernetes operator · alpha</p>
-          <p>Inventories and grades the cryptography in a cluster, ahead of the move to post-quantum algorithms. It was written in {{fw:qr_days}} days and run live on the on-prem cluster.</p>
+          <p>Inventories and grades the cryptography in a cluster, ahead of the move to post-quantum algorithms. It was written in {{fw:qr_days}} days and run live on the on-prem cluster. It is headed for Amazon EKS next, and then for a listing on AWS Marketplace. <a href="{{t:portfolio}}/operators/#next" rel="noopener">What is next</a></p>
+        </li>
+        <li>
+          <svg class="pennant" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line class="pennant-pole" x1="5" y1="3" x2="5" y2="21"/><path d="M5 4 H21 L17 8 L21 12 H5 Z" fill="#3B6FD4"/></svg>
+          <h3>The training and steering harness</h3>
+          <p class="work-meta">Python · {{dm:2026-10}} to {{dm:2026-11}}</p>
+          <p>Trained an adapter for an open-weight model overnight, behind a loss gate and an operator’s switch. It also removed one behavior from the model’s weights and steered it at run time, on a GPU that was serving production at the same time.</p>
         </li>
         <li>
           <svg class="pennant" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line class="pennant-pole" x1="5" y1="3" x2="5" y2="21"/><path d="M5 4 H21 L17 8 L21 12 H5 Z" fill="#1E3A8A"/></svg>
@@ -112,7 +124,7 @@ order: 2
           <svg class="pennant" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line class="pennant-pole" x1="5" y1="3" x2="5" y2="21"/><path d="M5 4 H21 L17 8 L21 12 H5 Z" fill="#0039A6"/></svg>
           <h3>ask-amac</h3>
           <p class="work-meta">An AI guide for visitors to New York</p>
-          <p>A free guide that answered in the visitor’s own language, by text or by voice, on models Blue Sail hosted. Anyone on the internet could type into it, so it had defences of its own in front of the gateway.</p>
+          <p>A free guide that answered in the visitor’s own language, by text or by voice, on models Blue Sail hosted. Anyone on the internet could type into it, so it had defenses of its own in front of the gateway.</p>
         </li>
         <li>
           <svg class="pennant" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line class="pennant-pole" x1="5" y1="3" x2="5" y2="21"/><path d="M5 4 H21 L17 8 L21 12 H5 Z" fill="#0175C2"/></svg>
@@ -127,7 +139,7 @@ order: 2
           <p>An assistant for code and for writing, set in a coral reef.</p>
         </li>
       </ul>
-      <p>A language course ran on the platform as well.</p>
+      <p>A Ukrainian language course ran on the platform as well, with a text-to-speech service of its own.</p>
 
       <h2 id="now">Where it runs now</h2>
       <p>The on-prem side of Blue Sail’s platform ran through {{dm:2026-12}}. Its public sites are served from AWS: the founder’s portfolio and this site share one small server, which is described in <a href="{{t:portfolio}}/how-this-site-runs/" rel="noopener">How it runs on AWS</a>.</p>

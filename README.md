@@ -1,6 +1,6 @@
-# nyc-blue-sail.com
+# bluesailnyc.com
 
-The source of [nyc-blue-sail.com](https://nyc-blue-sail.com), the site of Blue Sail Technologies: an AI-native company founded in January 2025 to work at the frontier of AI coding, agents and AI-run infrastructure, on a platform that has been hybrid cloud from the start.
+The source of [bluesailnyc.com](https://bluesailnyc.com), the site of Blue Sail Technologies: an AI-native company founded in January 2025 to work at the frontier of AI coding, agents and AI-run infrastructure, on a platform that has been hybrid cloud from the start. The company's other address, nyc-blue-sail.com, redirects to it, and this repository carries that name.
 
 There is no framework and nothing to install. A Python script builds the pages, a second one checks them, and both use only the standard library (Python 3.9 or later).
 

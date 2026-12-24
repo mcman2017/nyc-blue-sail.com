@@ -37,6 +37,7 @@ STUDY_LABEL = {
     "platform": "The platform",
     "hybrid-cloud": "Hybrid cloud",
     "ai-serving": "AI serving",
+    "ai-engineering": "AI engineering",
     "operators": "Operators",
     "how-this-site-runs": "How it runs on AWS",
     "experience": "The founder\u2019s experience",
@@ -185,9 +186,10 @@ GROUPS = [
         "id": "ai",
         "fact": "tech_ai",
         "title": "AI",
-        "teaser": "Local models behind Blue Sail\u2019s own gateway, guardrails, and AI coding agents.",
-        "intro": "Blue Sail served its own models to its own products from one GPU node, and it writes most of "
-                 "its software with AI coding agents.",
+        "teaser": "Local models behind Blue Sail\u2019s own gateway, guardrails, a model trained and steered "
+                  "under measurement, and AI coding agents.",
+        "intro": "Blue Sail served its own models to its own products from one GPU node, trained and steered "
+                 "one of them there, and writes most of its software with AI coding agents.",
         "rows": [
             ("Ollama", "model runtime", "onprem",
              "Ran the models on the GPU node. From {{dm:2026-09}} it listened only on the node itself, "
@@ -210,13 +212,36 @@ GROUPS = [
              "and wrapped the classifier. {{Fw:guard_policies}} written policies scanned questions on the way in "
              "and answers on the way out.",
              ("ai-serving", "guard")),
+            ("Embedding models", "", "onprem",
+             "{{Fw:gw_embedders}} embedding models were served through the gateway and kept loaded. One of them "
+             "was closed to public callers.",
+             ("ai-engineering", "retrieval")),
             ("Qdrant", "vector store", "onprem",
-             "Held the assistant\u2019s knowledge base of places and events in New York, searched with embeddings "
-             "from a local model.",
-             ("ai-serving", "guard")),
+             "Held the public assistant\u2019s knowledge base of places and events in New York, with events that "
+             "expired by date, and a second store of memories that could be rebuilt from its system of record.",
+             ("ai-engineering", "retrieval")),
             ("Whisper", "speech to text", "onprem",
-             "Transcribed spoken questions on the GPU node.",
-             ("ai-serving", "guard")),
+             "Transcribed spoken questions on the GPU node for an assistant offered in {{fw:sp_languages}} "
+             "languages. The prompt sent with each clip was set by rule, after it was measured to change the "
+             "transcript.",
+             ("ai-engineering", "speech")),
+            ("Ukrainian text to speech", "speech service", "both",
+             "A service around an open Ukrainian voice model, on the GPU node and, for the DR site, packaged as "
+             "a container image for AWS Lambda.",
+             ("ai-engineering", "speech")),
+            ("LoRA adapters", "fine-tuning", "onprem",
+             "Trained overnight for an open-weight model by knowledge distillation, in a Kubernetes Job with no "
+             "network on the GPU node. An adapter reached the served model only after a loss gate and an "
+             "operator\u2019s switch.",
+             ("ai-engineering", "training")),
+            ("Weight ablation", "model editing", "onprem",
+             "One behavior removed from an open-weight model\u2019s weights, checked on held-out prompts and "
+             "control questions. The inverse of the edit was kept, so the original could still be served.",
+             ("ai-engineering", "steering")),
+            ("Activation steering", "run-time control", "onprem",
+             "A vector added inside the model while it generated, through Blue Sail\u2019s patch to the "
+             "llama.cpp server. Each request set its own strength, and none meant the stock model exactly.",
+             ("ai-engineering", "steering")),
             ("SearXNG", "web search", "onprem",
              "Self-hosted search behind the assistant. Fetched pages were treated as hostile: a snippet that "
              "matched an injection pattern was discarded before the model saw it.",

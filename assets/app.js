@@ -1,4 +1,4 @@
-/* nyc-blue-sail.com. Small enhancements only; every page reads fine without this file. */
+/* bluesailnyc.com. Small enhancements only; every page reads fine without this file. */
 (function () {
   "use strict";
   var root = document.documentElement;

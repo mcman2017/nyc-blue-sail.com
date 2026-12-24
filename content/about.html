@@ -63,7 +63,8 @@ order: 3
       <li><span class="tl-when">{{dm:2026-06}}</span><p>The running platform is captured into Git as its rebuild source of truth. By the fall, nearly every change is a pull request.</p></li>
       <li><span class="tl-when">{{dm:2026-07}}</span><p>security-dashboard: a security plugin for the cluster’s UI. A power outage leaves the workers down for {{f:outage_hours}} hours, and cold start is then fixed in software.</p></li>
       <li><span class="tl-when">{{dm:2026-09}}</span><p>A pilot-light disaster-recovery site is built on AWS, and a live site fails over to it and back on its real hostname. Days later the GPU node runs out of memory and model calls fail, and the LLM gateway is built that week.</p></li>
-      <li><span class="tl-when">{{dm:2026-10}}</span><p>Flux takes over the secrets platform and {{fw:flux_app_namespaces}} application namespaces. For those, a deploy is now a pull-request merge and nothing else.</p></li>
+      <li><span class="tl-when">{{dm:2026-10}}</span><p>Flux takes over the secrets platform and {{fw:flux_app_namespaces}} application namespaces. For those, a deploy is now a pull-request merge and nothing else. One behavior is edited out of an open-weight model’s weights, under measurement.</p></li>
+      <li><span class="tl-when">{{dm:2026-11}}</span><p>That model is steered at run time and trained overnight on the GPU node, each change behind a gate and a switch.</p></li>
       <li class="mark"><span class="tl-when">{{dm:2026-12}}</span><p>A second power outage is recovered from, unaided, in {{f:recovery_minutes}} minutes. quantum-ready is written in {{fw:qr_days}} days and run on the cluster. Blue Sail’s public sites are built on AWS, from Git, with no stored keys.</p></li>
     </ol>
     <p class="more"><a href="/work/">The work</a></p>

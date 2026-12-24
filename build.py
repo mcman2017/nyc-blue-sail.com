@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Build nyc-blue-sail.com into dist/. Python 3.9 standard library only.
+"""Build bluesailnyc.com into dist/. Python 3.9 standard library only.
 
     python3 build.py            build
     python3 build.py --draft    build, and only warn about facts no page shows yet
