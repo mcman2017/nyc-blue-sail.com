@@ -11,7 +11,7 @@ The "use" text may hold the same tokens as a page: {{f:name}}, {{fw:name}},
 {{dm:2026-09}} and so on. It never holds a typed number.
 
 WHERE
-  onprem     the on-prem platform, 2024 to December 2026 (past tense)
+  onprem     the on-prem platform, from 2024 (past tense)
   aws        in use on AWS now (present tense)
   dr         the pilot-light DR site on AWS, September 2026 (past tense)
   edge       Cloudflare, in front of both sides
@@ -51,8 +51,8 @@ GROUPS = [
         "fact": "tech_on_prem",
         "title": "On-prem platform",
         "teaser": "Kubernetes on bare metal, Rook-Ceph, MetalLB, kube-router, a GPU node.",
-        "intro": "The on-prem side of Blue Sail\u2019s hybrid platform was a distributed Kubernetes cluster on bare metal, "
-                 "from {{dy:2024}} through {{dm:2026-12}}. These rows are in the past tense for that reason.",
+        "intro": "The on-prem side of Blue Sail\u2019s hybrid platform: a distributed Kubernetes cluster on bare metal, "
+                 "built from {{dy:2024}}. These rows say what each piece did there.",
         "rows": [
             ("Kubernetes", "kubeadm", "onprem",
              "A distributed cluster on bare metal: a highly available control plane with stacked etcd, "
