@@ -91,7 +91,6 @@ SHARED = {
     "splunk_dashboards": ("11", "Splunk dashboards over the Ansible Automation Platform's job logs; the founder's statement of 22 December 2026"),
 
     # ---- on AWS now
-    "site_month": ("$4.45", "one public address and 10 GB of disk for a month of 730 hours, with the server inside its free hours; worked out in the portfolio's facts.py from AWS prices"),
     "host_max_days": ("7", "age in days at which the group replaces a server; aws-infra terraform/compute.tf"),
     "converge_minutes": ("30", "how often the server checks the infrastructure repository for changes; aws-infra ansible/roles/converge"),
     "page_budget_kb": ("100", "page weight budget enforced by verify.py"),
